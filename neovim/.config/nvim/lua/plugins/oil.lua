@@ -111,6 +111,11 @@ M.opts = function()
       max_width = 80,
       max_height = 12,
       border = 'single',
+      -- oil centers without counting the border rows, so it sits one row low.
+      override = function(conf)
+        conf.row = conf.row - 1
+        return conf
+      end,
     },
     ssh = {
       border = 'single',
