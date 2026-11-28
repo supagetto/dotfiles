@@ -347,8 +347,14 @@ M.merge = function(...) return vim.tbl_extend('force', ...) end
 M.deep_merge = function(...) return vim.tbl_deep_extend('force', ...) end
 
 ---Closes the window if there are multiple windows, otherwise, closes neovim.
+---Claude Code windows are ignored when counting windows.
 M.close = function()
-  if #vim.api.nvim_tabpage_list_wins(0) > 1 then
+  local windows = vim.tbl_filter(function(window)
+    local buffer = vim.api.nvim_win_get_buf(window)
+    return vim.bo[buffer].filetype ~= 'claudecode'
+  end, vim.api.nvim_tabpage_list_wins(0))
+
+  if #windows > 1 then
     vim.cmd('silent! q')
     return
   end
@@ -356,7 +362,7 @@ M.close = function()
   local unsaved_buffers = M.get_unsaved_buffers()
 
   if #unsaved_buffers == 0 then
-    vim.cmd('silent! q')
+    vim.cmd('silent! qa')
     return
   end
 
