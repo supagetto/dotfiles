@@ -16,10 +16,10 @@ readonly PACKAGES=(
   tree-sitter-cli-git lazygit-git lsd-git trash-cli-git imv-git mpv-git
   gimp-git wtype-git fzf-git github-cli-git wev-git noto-fonts-emoji-git
   deno-git yt-dlp-git
-  voxtype-bin wifitui-bin bun-bin
+  voxtype-bin bun-bin
   ttf-sourcecodepro-nerd unzip jdk-openjdk kdenlive steam discord pipewire
   pipewire-pulse pipewire-alsa pipewire-jack wireplumber gst-plugin-pipewire
-  libpulse iwd bluez bluez-utils bluetui power-profiles-daemon ufw
+  libpulse iwd bluez bluez-utils bluetui impala power-profiles-daemon ufw
   noto-fonts noto-fonts-cjk ttf-liberation otf-montserrat claude-code
   google-cloud-cli thefuck python
 )
