@@ -32,15 +32,8 @@ M.init = function()
     { 'n', '<C-.>', '<Cmd>ClaudeCode<CR>' },
     { 'n', '<Leader>.f', '<Cmd>ClaudeCodeAdd %<CR>' },
     { 'v', '<Leader>.t', '<Cmd>ClaudeCodeSend<CR>' },
-    { 'n', '<Leader>.t', '<cmd>.ClaudeCodeSend<CR>' },
-    { 'n', '<Leader>.a', '<cmd>ClaudeCodeDiffAccept<CR>' },
-    { 'n', '<Leader>.d', '<cmd>ClaudeCodeDiffDeny<CR>' }
+    { 'n', '<Leader>.t', '<cmd>.ClaudeCodeSend<CR>' }
   )
-
-  local function is_claudecode_terminal_open()
-    local bufnr = require('claudecode.terminal').get_active_terminal_bufnr()
-    return bufnr and vim.fn.bufwinid(bufnr) ~= -1
-  end
 
   require('utils').create_autocmds({
     'FileType',
@@ -52,25 +45,6 @@ M.init = function()
           '<leader>.f',
           '<cmd>ClaudeCodeTreeAdd<CR>',
         })
-      end,
-    },
-  }, {
-    'User',
-    {
-      pattern = 'ClaudeCodeDiffOpened',
-      callback = function()
-        if is_claudecode_terminal_open() then vim.cmd('ClaudeCode') end
-        for _, win in ipairs(vim.api.nvim_list_wins()) do
-          if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == 'oil' then vim.api.nvim_win_close(win, false) end
-        end
-      end,
-    },
-  }, {
-    'User',
-    {
-      pattern = 'ClaudeCodeDiffClosed',
-      callback = function()
-        if not is_claudecode_terminal_open() then vim.cmd('ClaudeCode') end
       end,
     },
   })
