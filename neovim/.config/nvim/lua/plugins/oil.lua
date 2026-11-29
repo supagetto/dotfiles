@@ -45,7 +45,8 @@ M.opts = function()
         vim.api.nvim_feedkeys('q', 'n', false)
       end,
       ['<Esc>'] = function()
-        if vim.w.is_oil_win then require('oil').close() end
+        if vim.w.is_oil_win then return require('oil').close() end
+        vim.cmd('nohl')
       end,
       ['~'] = { 'actions.cd', opts = { scope = 'win' } },
       ['<Leader>y'] = function()
