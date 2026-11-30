@@ -28,6 +28,10 @@ __zsh::config::aliases::misc() {
   if command -v impala >/dev/null; then
     alias wifi="impala"
   fi
+
+  if command -v sklauncher >/dev/null; then
+    alias minecraft="sklauncher"
+  fi
 }
 
 __zsh::config::aliases::general() {
