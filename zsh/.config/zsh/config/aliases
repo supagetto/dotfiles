@@ -36,6 +36,7 @@ __zsh::config::aliases::misc() {
 
 __zsh::config::aliases::general() {
   alias mkdir="mkdir -p"
+  alias launch="launch "
 }
 
 () {
