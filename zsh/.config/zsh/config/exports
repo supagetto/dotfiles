@@ -9,7 +9,6 @@ __zsh::config::exports::misc() {
   export TERMINAL="alacritty"
   export BROWSER="zen-browser"
   export ZPLUG_HOME="${HOME}/.local/share/.zplug"
-  export ANDROID_HOME="${HOME}/Android/Sdk"
 }
 
 __zsh::config::exports::claude() {
@@ -43,6 +42,13 @@ __zsh::config::exports::path() {
   export PATH="${HOME}/.cargo/bin:${PATH}"
 }
 
+__zsh::config::exports::android() {
+  export ANDROID_HOME="${HOME}/Android/Sdk"
+  export PATH="${PATH}:${ANDROID_HOME}/cmdline-tools/latest/bin"
+  export PATH="${PATH}:${ANDROID_HOME}/emulator"
+  export PATH="${PATH}:${ANDROID_HOME}/platform-tools"
+}
+
 __zsh::config::exports::xdg() {
   export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
   export XDG_CACHE_HOME="${XDG_CACHE_HOME:-${HOME}/.cache}"
@@ -52,6 +58,7 @@ __zsh::config::exports::xdg() {
 () {
   __zsh::config::exports::xdg
   __zsh::config::exports::path
+  __zsh::config::exports::android
   __zsh::config::exports::history
   __zsh::config::exports::editor
   __zsh::config::exports::zsh
