@@ -10,7 +10,7 @@ local main = function()
 
   hl.window_rule({
     opacity = '0.90 0.90',
-    match = { class = '^(chromium)$' },
+    match = { class = '^(zen)$' },
   })
 
   hl.window_rule({
