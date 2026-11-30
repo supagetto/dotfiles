@@ -13,6 +13,11 @@ local main = function()
     match = { class = '^(chromium)$' },
   })
 
+  hl.window_rule({
+    float = true,
+    match = { class = '^(Emulator)$' },
+  })
+
   hl.layer_rule({
     name = 'no-anim-selection',
     no_anim = true,
