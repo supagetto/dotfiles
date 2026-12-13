@@ -44,10 +44,13 @@ M.opts = function()
         if vim.w.is_oil_win then return require('oil').close() end
         vim.api.nvim_feedkeys('q', 'n', false)
       end,
-      ['<Esc>'] = function()
-        if vim.w.is_oil_win then return require('oil').close() end
-        vim.cmd('nohl')
-      end,
+      ['<Esc>'] = {
+        callback = function()
+          if vim.w.is_oil_win then return require('oil').close() end
+          vim.cmd('nohl')
+        end,
+        mode = 'n',
+      },
       ['~'] = { 'actions.cd', opts = { scope = 'win' } },
       ['<Leader>y'] = function()
         require('oil.actions').yank_entry.callback({ modify = ':t:r' })
