@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# ┏━━━━━━━━━━━━━━━━━━┓
+# ┃ toggle_auto_lock ┃
+# ┗━━━━━━━━━━━━━━━━━━┛
+
+readonly FLAG="${HOME}/.local/state/auto_lock_off"
+
+if [[ -e "${FLAG}" ]]; then
+  rm "${FLAG}"
+  notify-send "Auto-lock on"
+  exit 0
+fi
+
+mkdir -p "$(dirname "${FLAG}")"
+touch "${FLAG}"
+notify-send "Auto-lock off"
