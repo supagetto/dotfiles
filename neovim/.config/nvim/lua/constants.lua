@@ -10,8 +10,8 @@ M.GLOBALS = {
 }
 
 M.APPLICATION = {
-  IMAGE_VIEWER = 'imv',
-  VIDEO_PLAYER = 'mpv',
+  IMAGE_VIEWER = require('utils').is_mac() and 'open' or 'imv',
+  VIDEO_PLAYER = require('utils').is_mac() and 'open' or 'mpv',
 }
 
 M.PATH = {

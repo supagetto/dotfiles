@@ -112,6 +112,10 @@ M.is_executing_macro = function()
   return true
 end
 
+---Checks if Neovim is running on macOS.
+---@return boolean
+M.is_mac = function() return vim.fn.has('mac') == 1 end
+
 ---Checks if the given filepath exists.
 ---@param filepath string
 ---@return boolean
